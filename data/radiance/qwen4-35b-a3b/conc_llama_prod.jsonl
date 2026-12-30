@@ -1,0 +1,4 @@
+{"label": "llama-prod", "n": 1, "wall": 4.7, "agg_wall": 109.5, "agg_overlap": 116.0, "overlap_s": 4.4, "ttft_min_max": [0.26, 0.26], "per_stream_tg": [115.7]}
+{"label": "llama-prod", "n": 2, "wall": 5.8, "agg_wall": 176.3, "agg_overlap": 186.2, "overlap_s": 5.5, "ttft_min_max": [0.32, 0.32], "per_stream_tg": [93.1, 93.1]}
+{"label": "llama-prod", "n": 4, "wall": 7.8, "agg_wall": 262.5, "agg_overlap": 279.8, "overlap_s": 7.3, "ttft_min_max": [0.5, 0.5], "per_stream_tg": [70.0, 70.0, 70.0, 70.0]}
+{"label": "llama-prod", "n": 8, "wall": 15.8, "agg_wall": 259.6, "agg_overlap": null, "overlap_s": -0.7, "ttft_min_max": [0.52, 8.51], "per_stream_tg": [69.6, 69.0, 69.0, 69.0, 70.3, 68.1, 69.9, 70.3]}

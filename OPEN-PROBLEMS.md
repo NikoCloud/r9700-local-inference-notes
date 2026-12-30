@@ -1,6 +1,6 @@
 # Open problems
 
-What is still broken, unexplained, or waiting on hardware, as of 2026-09-10. Resolved items live in
+What is still broken, unexplained, or waiting on hardware, as of 2026-12-30. Resolved items live in
 the topic docs; this list is what someone picking this up would still have to deal with.
 
 ## vLLM on this hardware
@@ -10,7 +10,7 @@ the topic docs; this list is what someone picking this up would still have to de
 | **Default vLLM is ~3× slower at depth** | Worked around, not fixed upstream. AMD's custom paged-attention kernel is limited to ≤ 16k context, and the default `ROCM_ATTN` backend's fallback above that is slow. With `--attention-backend TRITON_ATTN`, CUDA graphs on (trimmed capture sizes) and prefix caching, unpatched vLLM 0.27.1 does ~32 tok/s at 35k. None of those three settings are defaults. | Defaults that suit RDNA4. Until then, set all three explicitly. |
 | **AITER on RDNA4 needs local patches** | vLLM enables AITER only when `get_cdna_version() > 2`, which no RDNA part can satisfy; vLLM 0.22 didn't gate it, so it's a regression. With that gate patched plus a stage-count clamp (for a 256-byte shared-memory overshoot), AITER unified attention works, but it's no faster than `TRITON_ATTN`. Likely root cause of the overshoot: AITER's `_LDS_CAP_BYTES` table has no entry for `gfx1200`/`gfx1201`. | Two upstream reports: the gate regression, and the missing capacity entry. Low priority, since `TRITON_ATTN` already matches it. |
 | **Bimodal decode speed per process start** | Another R9700 owner reports vLLM decode landing in a fast (~33) or slow (~26 tok/s) state at process spawn, ~33% slow, recoverable only by restarting (ROCm/ROCm#6347, in triage). Any single vLLM decode number here carries ~21% uncertainty. | AMD fix. Meanwhile, restart-and-repeat before trusting a vLLM decode number. |
-| **Tensor parallel on a mixed pair** | TP=2 on R9700 + RX 9070 XT dies with `HSA_STATUS_ERROR_ILLEGAL_INSTRUCTION` in Tensile GEMM kernels, always on the 9070 XT, across two kernel configs. Routing AWQ through Triton did not help. | A second R9700, or a hipBLASLt kernel-selection fix. |
+| **Tensor parallel on a mixed pair** | TP=2 on R9700 + RX 9070 XT dies with `HSA_STATUS_ERROR_ILLEGAL_INSTRUCTION` in Tensile GEMM kernels, always on the 9070 XT, across two kernel configs. Routing AWQ through Triton did not help. | **Worked around 2026-12-12:** Radiance runs TP=2 on this same pair ([docs/17 §5](docs/17-qwen4-35b-a3b.md)). vLLM still needs a hipBLASLt kernel-selection fix. |
 | **MTP + pipeline parallel** | vLLM's MTP drafter doesn't implement `SupportsPP`, so speculation is unavailable in the only parallelism mode that fits a mismatched pair. | Upstream support, or matched cards for TP (where MTP was only blocked by memory). |
 
 ## llama.cpp
@@ -25,7 +25,7 @@ the topic docs; this list is what someone picking this up would still have to de
 
 | Problem | What's known | Next step |
 |---|---|---|
-| **Hard power-offs (manual PSU reset needed)** | Tracked vLLM PP/TP "see-saw" load and a rapid overclock sweep, i.e. repeated fast transitions. Not reproduced since moving to single-card llama.cpp. | A larger ATX 3.1 PSU is on order. vLLM TP stays off until it's in. |
+| **Hard power-offs (manual PSU reset needed)** | Tracked vLLM PP/TP "see-saw" load and a rapid overclock sweep, i.e. repeated fast transitions. Not reproduced since moving to single-card llama.cpp. | A 1200 W PSU is in. Two R9700s peaked at 798 W combined under Radiance TP=2 with no shutdown (2026-12-29); vLLM TP has not been retried. |
 | **Self-recovering reboots** | One per-card trace fits the second card spinning up while the first is already at its cap. Transients reach 1.9–2.3× the power cap. A memory-clock reduction coincided with them stopping. | Retest the memory clock *alone* (keep undervolt and cap) to separate signal-integrity margin from transient size. |
 | **An overclock adopted without isolating its failure mode** | A memory-clock setting that once hard-locked the box was re-validated for ~1 minute in a cooler room with a longer cooldown, then used for weeks. | The untested voltage-margin retest. |
 | **Telemetry that contradicts a reboot** | One capture shows continuous 150–250 ms power samples across a confirmed new boot ID. A cold boot can't complete inside that polling gap. | Unexplained. Check for a warm-reboot path, or a watcher bug. |
@@ -68,7 +68,19 @@ the topic docs; this list is what someone picking this up would still have to de
 | **MTP + TurboQuant is blocked upstream, not by config** | `ValueError: Unsupported attention metadata type for speculative decoding with num_speculative_tokens > 1: TurboQuantMetadata`. vLLM's spec-decode proposer hardcodes an allowlist of attention-metadata classes; `TurboQuantMetadata` isn't on it. `num_speculative_tokens=1` is explicitly excluded from the check per the error text but was not tried. | Try `num_speculative_tokens=1` against TurboQuant. Try dflash2 (external drafter, doesn't share vLLM's native spec-decode metadata plumbing, and per the owner's prior experience with it doesn't collapse with depth) against TurboQuant instead of MTP. |
 | **The gfx1201 AITER MHA config is a borrowed stand-in, not a real autotune** | AITER's Triton MHA needs `aiter/ops/triton/configs/<arch>-MHA-DEFAULT.json`; none ships for gfx1201 (only gfx1151/gfx1250/gfx942/gfx950). Copied gfx1151's config (same RDNA4-family kernels, modest block sizes, comfortably inside the 64 KiB LDS budget) to unblock correctness — a wrong config here fails loudly rather than silently, so the risk is low, but it was never validated against a real autotune sweep for gfx1201 specifically. | Run AITER's own autotune/benchmark harness for gfx1201 and compare against the borrowed gfx1151 numbers; file upstream if the gap is real. |
 
-## Hardware limits
+## Radiance and two R9700s ([16](docs/16-radiance-27b-one-card.md) · [17](docs/17-qwen4-35b-a3b.md) · [18](docs/18-two-r9700s.md))
+
+| Problem | What's known | Next step |
+|---|---|---|
+| **Cache hits that change the answer** | Measured on Qwen4 IQ4R-V4: 7 and 15 of 20 cycles on 2.6.0, 0 and 2 of 20 on 2.9.0. | Run `repro_prefix_hit.py` on 2.14.0. |
+| **Hangs under load** | 2.9.0 wedged the R9700 twice at 8–16 chats. The two-card runs on 2.14.0 reached 32 chats without one. | A long soak on 2.14.0; one passing run proves nothing. |
+| **Heat with two cards** | 106 and 108 °C hot spots under sustained load, 110 °C critical. | Airflow or a lower cap, then re-measure what the cap costs. |
+| **Mistral 5 Nano has speed numbers only** | No Core-19 run and no long-context quality test. | Core-19 on two cards. |
+| **What i8 and fp8 KV cost in recall** | Speed is unaffected. Accuracy at depth is unmeasured, and so is YaRN's effect past 262K. | A multi-fact retrieval test at matched depths. |
+
+## Hardware limits (as of 2026-09, both since addressed)
+
+Both upgrades below are now installed: 64 GB of RAM (2026-12-04) and a second R9700 (2026-12-29). The original notes:
 
 - **32 GB system RAM** is the wall for ComfyUI video models, host-side prompt caching, and MoE models whose
   lookup tables would otherwise live in RAM. 64 GB+ is the most valuable upgrade on the list.

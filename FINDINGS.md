@@ -2,6 +2,90 @@
 
 One entry per discovery, newest first — this is the repo's stream. **Claim → evidence → link.** Dates: the doc's own date box where it has one, otherwise when the write-up was first committed; some findings were measured days before they were written up. Numbers are as measured then, under the [README](README.md) ground rules. [LEVERS.md](LEVERS.md) collects the knob-by-knob deltas; [docs/](docs/) holds the full record.
 
+## 2026-12-29 · A second R9700 gives a 95B model 2.7× the reading speed, and a 27B 3× the context
+`multi-gpu` `radiance` `models` `concurrency`
+
+- Mistral 5 Nano 95B, one card → two: prefill at 32K **3,592 → 9,803 tok/s**, 32 chats **354 → 1,577 tok/s** in total. On one card it streams up to 38 GiB of experts from system RAM.
+- With 16 chats holding 32K each (512,937 tokens), reading it all took **465.6 s on one card, 59.3 s on two**; total decode 176 vs 1,035 tok/s.
+- Qwen3.8-27B already fits on one card, so it gains less: prefill 3,005 → 4,140 at 32K, single-chat decode 74 → 112, KV pool **418,816 → 1,317,936 tokens**.
+- Mistral read a 971,577-token prompt at 5,263 tok/s (184.8 s to first word) and returned 3 of 3 hidden codes. Readable, not a quality test.
+- Limits: 798 W combined GPU peak (1 s samples); hot spots 106 / 108 °C against a 110 °C critical limit.
+
+→ [docs/18](docs/18-two-r9700s.md) · [data/radiance/two-r9700](data/radiance/two-r9700)
+
+## 2026-12-29 · An undervolt can be silently wrong: 6 of 24 same-seed images differed, with a clean kernel log
+`power` `methodology` `hardware`
+
+- The second R9700 at −120 mV rendered a different image from the same seed in **6 of 24** tries; 0 of 24 at 0 mV, interleaved, and **0 of 30 at −90 mV**.
+- The first R9700 passed 30 of 30 at −120 mV. The safe offset belongs to one card, not to the model.
+- No crash and no kernel message. Same-seed output comparison is the test that finds it.
+
+→ [docs/18 §5](docs/18-two-r9700s.md) · [data/radiance/images](data/radiance/images)
+
+## 2026-12-29 · Image generation: Radiance vs ComfyUI is close, until you edit with a new prompt
+`images` `radiance` `comfyui`
+
+- Qwen-Image-2.1-Turbo, 8 steps: 1024² **4.95 vs 5.28 s**, 2048² 26.8 vs 31.2 s. Z-Image-Turbo 1024²: 4.08 vs 4.41 s.
+- An edit with a prompt not seen before: **6.51 s vs 53.3–53.5 s** with one reference, 8.05 s vs 101 s with two (Radiance n=1). ComfyUI's cache hides this when a prompt repeats.
+- int8 diffusion weights are the fastest: **3.25 s** at 1024², against 4.95 s for bf16 and 3.62 s for int4.
+
+→ [docs/19](docs/19-image-generation-radiance-vs-comfyui.md) · [data/radiance/images](data/radiance/images)
+
+## 2026-12-12 · Cache hits that change the answer, and an engine update that hangs the card
+`radiance` `models` `stability`
+
+- Radiance 2.6.0 with a Qwen4 IQ4R-V4 file: a cached prompt gave a different answer from its cold run in **7 and 15 of 20** cycles. 2.9.0: **0 and 2 of 20**.
+- 2.9.0 hung the R9700 twice in one day at 8–16 chats. A 32-chat run had passed earlier the same day, so one pass proves nothing.
+- The visible failure was preferred over the silent one. The test has not been repeated on 2.14.0.
+
+→ [docs/17 §4](docs/17-qwen4-35b-a3b.md) · [scripts/radiance/repro_prefix_hit.py](scripts/radiance/repro_prefix_hit.py)
+
+## 2026-12-12 · The mixed pair can run tensor parallel after all, on Radiance
+`multi-gpu` `radiance`
+
+- R9700 + RX 9070 XT, Qwen4-35B-A3B, TP=2: decode at 32K **200 → 314 tok/s**, prefill 10,569 → 11,519, 16 chats 1,002 → 1,411 tok/s.
+- vLLM's TP=2 on this pair died in a Tensile GEMM kernel, so that failure belongs to that software path and not to the pair.
+- Each card can only use 16 GB, which limits it to 16 slots at 262,144.
+
+→ [docs/17 §5](docs/17-qwen4-35b-a3b.md) · [docs/03](docs/03-multi-gpu.md)
+
+## 2026-12-05 · Qwen4-35B-A3B on one card: 10,468 tok/s of prefill at 128K, 1,299 tok/s across 32 chats
+`models` `radiance` `llamacpp` `concurrency`
+
+- Prefill at 2K / 32K / 128K: Radiance **9,149 / 10,732 / 10,468** against llama.cpp Vulkan 3,532 / 3,735 / 2,483. Flat with depth on one, down a third on the other.
+- Decode with MTP depth 2 is 196 → 187 tok/s over the same range; llama.cpp without a drafter 115 → 86. MTP on llama.cpp Vulkan cut prefill to ~260 tok/s.
+- 32 chats: 1,299 tok/s (2.6.0). A 56-slot setup reached 1,765 and was still climbing; VRAM per slot is the limit.
+- Core-19 with 19 agents in parallel: **17/19 in 2 h 22 min**, on 4× the input tokens the 27B used.
+
+→ [docs/17](docs/17-qwen4-35b-a3b.md) · [data/radiance/qwen4-35b-a3b](data/radiance/qwen4-35b-a3b)
+
+## 2026-12-04 · Undervolting buys reading speed, memory clock buys writing speed
+`power` `radiance` `llamacpp`
+
+- At a fixed 330 W, −50 → −120 mV raised prefill **+2.1%** (Qwen4, llama.cpp) and **+3.9%** (27B, Radiance), and did nothing for decode.
+- Memory clock 1158 → 1359 MHz (+17%) raised decode +11.6% (Qwen4) and +15.4% (27B, no drafter), with no knee.
+- A faster fan on the neighbouring card made no difference (within 0.7%).
+
+→ [docs/17 §3](docs/17-qwen4-35b-a3b.md) · [data/radiance/qwen4-35b-a3b](data/radiance/qwen4-35b-a3b)
+
+## 2026-11-28 · Radiance runs the 27B at 2.6× llama.cpp's reading speed, with the full 262K context
+`radiance` `engine` `llamacpp` `quality`
+
+- No drafter on either engine, prefill at 8K / 30K / 150K: **3,308 / 2,875 / 1,788** vs 1,263 / 1,129 / 678 tok/s; decode 40.6 vs 36.4 at 8K.
+- DFlash2 at depth 7 + hybrid: code 183, code edit 237, prose 83 tok/s, against 44 without a drafter. Four agents at 90 tok/s each.
+- `prefix-resume: nearest` + `checkpoint-draft-window: true` cut a follow-up message from **2,959 re-read tokens to 41–79** (1.07 s → 0.05–0.1 s).
+- Core-19: **18/19 in 2 h 09 min** with four agents. The pool is 476,864 tokens without a drafter, so one card gives this 27B its advised context *and* batching.
+
+→ [docs/16](docs/16-radiance-27b-one-card.md) · [data/radiance/27b-one-card](data/radiance/27b-one-card)
+
+## 2026-11-13 · Pin the first checkpoint: a new chat re-reads 519 tokens instead of 17,272
+`llamacpp` `caching` `engine`
+
+- On a hybrid model llama.cpp evicted the checkpoint at the end of the shared system prompt first. A small patch keeps it: **16.5 s → 0.9 s** for a new conversation.
+- The build update `434ddbb` → `9183a552` added +2.5% to +5.6% prefill.
+
+→ [docs/16 §1](docs/16-radiance-27b-one-card.md) · [patches/](patches/)
+
 ## 2026-09-20 · TurboQuant's crash on gfx1201 was a disabled flash-attn path, not the rotation quant
 `vllm` `turboquant` `rocm` `gfx1201`
 
@@ -79,6 +163,7 @@ One entry per discovery, newest first — this is the repo's stream. **Claim →
 - It is a **gradient, not a threshold**: Qwen ships a dial (`presence_penalty` 0–2 "to reduce endless repetition"), and the phrasing *"preserve thinking capabilities"* describes capability that degrades by degree. Repetition remains possible at 262k, just rarer; each increment of KV starvation raises the rate.
 - Observed on the stock arm's Core-19 `mailman` retry: the KV cache traced a sawtooth of ~16k-token generations (~15.5 points of a 103,268-token pool) on a ~4-minute cycle for **57 minutes with zero trajectory progress**, ending in the 3-hour `AgentTimeoutError` — the documented "rambles until token cap" signature.
 - Sampling also deviates: Qwen specifies thinking mode `temperature=1.0` / `top_p=0.95`; the serve applies **0.7** (the instruct-mode value) on thinking-mode requests, in the direction that raises repetition risk. Upstream and fleet-wide — `run_paroquant.sh` records the 1.0 → 0.7 change "across every vllm-switch target". `presence_penalty` sits at 0.0, per spec but leaving the one offered mitigation unused.
+- **Superseded 2026-11-28:** Radiance allocates 262,144 per chat for this 27B on one R9700, so the next point was about vLLM and not about the card ([docs/16](docs/16-radiance-27b-one-card.md)).
 - Consequence: **the second R9700 is a correctness requirement, not a capacity upgrade** — TP=2 halves weights per card and is the only route to this family's advised allocation on this hardware. Results from this serve carry that asterisk, which makes heretic's 18/19 a floor rather than a ceiling.
 
 → [docs/13 §6e](docs/13-vllm-mxfp4-w4a8-rdna4.md) · [OPEN-PROBLEMS](OPEN-PROBLEMS.md)

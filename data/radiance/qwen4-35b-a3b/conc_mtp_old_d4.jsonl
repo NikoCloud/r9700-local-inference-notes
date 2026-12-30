@@ -1,0 +1,2 @@
+{"label": "mtp-old-d4", "n": 1, "wall": 3.0, "agg_wall": 171.4, "agg_overlap": 175.0, "overlap_s": 2.9, "ttft_min_max": [0.06, 0.06], "per_stream_tg": [174.7]}
+{"label": "mtp-old-d4", "n": 4, "wall": 5.3, "agg_wall": 383.5, "agg_overlap": 396.8, "overlap_s": 4.9, "ttft_min_max": [0.05, 0.12], "per_stream_tg": [102.8, 101.2, 97.9, 99.0]}

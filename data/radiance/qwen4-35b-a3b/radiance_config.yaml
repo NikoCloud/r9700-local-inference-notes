@@ -1,0 +1,17 @@
+# Production-shaped Radiance config, TEST port (2026-12-05). Uncensored calibrated IQ4R-V4.
+# Shared paged KV pool (~800K tokens at i8); max-model-len is only a per-conversation ceiling.
+server: {host: 127.0.0.1, port: 8089}
+memory: {gpu-headroom-mib: 768}
+scheduler: {load-timeout: 900s}
+models:
+  qwen4-35b-a3b-uncensored-iq4r:
+    model: /models/qwen4-35b-a3b-abliterated-openuncensored/qwen4-35b-a3b-abliterated-openuncensored-iq4r-v4.rad
+    aliases: [default]
+    tp: 1
+    kv-cache-dtype: i8
+    max-num-seqs: 32
+    max-model-len: 524288
+    num-speculative-tokens: 2
+    prefix-cache-mib: 8192
+    prefix-resume: nearest
+    # checkpoint-slots: auto (default). davetha's 0 = every prefix hit re-prefills from the start.

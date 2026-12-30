@@ -1,0 +1,30 @@
+# From the maintainer's one-card config for StillDeadcode/mistral-5-nano-uncensored-iq8r-rtn; only host, port, slots and context changed.
+server: {host: 127.0.0.1, port: 8089}
+models:
+  nano:
+    model: /models/mistral5-nano-95b-a7b-heretic-synthetic0x/mistral5-nano-95b-a7b-heretic-synthetic0x-iq8r-head.rad
+    tp: 1
+    placement: expert_tiered
+    host-pool-mib: 38912
+    kv-cache-dtype: fp8
+    vision-tower-placement: ram
+    embedding-placement: ram
+    max-model-len: 524288
+    max-num-seqs: 16
+    max-num-batched-tokens: 8192
+    prefill-span: 4
+    prefill-span-min: 0
+    prefill-span-pass: piece
+    prefill-span-first: on
+    prefill-tail-snapshot: off
+    checkpoint-dtype: bf16
+    num-speculative-tokens: 7
+    draft-coupling: on
+    draft-verify: traversal
+    draft-window: fixed
+    draft-depth: adaptive
+    draft-depth-stop: 0.90
+    draft-depth-lag: 1
+    draft-depth-load: on
+    draft-depth-load-from: 4
+    draft-hybrid: on

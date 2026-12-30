@@ -75,3 +75,19 @@ upstream launcher.
 ## Licence
 
 MIT (see [../LICENSE](../LICENSE)).
+
+## `radiance/`: the November–December runs ([docs/16](../docs/16-radiance-27b-one-card.md)–[18](../docs/18-two-r9700s.md))
+
+They work with any server that returns llama.cpp-style `timings` (llama.cpp and Radiance both do).
+
+| File | What it measures |
+|---|---|
+| `agent_bench.py` | Prefill and decode by depth plus a short coherence check. A random tag opens every prompt, so nothing comes from cache. |
+| `ab.py` | The same by depth, an undervolt × memory-clock grid (it writes to LACT; edit the GPU id first), a stress run, and a concurrency mode whose totals include prompt reading. |
+| `ladder.py` | Prefill from 2K to 128K. |
+| `conc_short.py` | Concurrency with short prompts and forced length: writing speed only. |
+| `conc_loaded.py` | Fills N chats to a given depth, then has them all write at once. |
+| `deep.py` | One very long prompt with three codes hidden at 10%, 50% and 90%. |
+| `spec_sweep.py` | Decode by workload (code, edit, prose, summary) and temperature, for comparing drafter settings. |
+| `repro_prefix_hit.py` | Does a cached prompt answer the same as an uncached one? |
+| `build_charts.py` | Draws the front-page charts from `data/radiance`. |

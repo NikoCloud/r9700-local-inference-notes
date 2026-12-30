@@ -41,6 +41,22 @@ Nobody comes out of this file looking infallible, which is the point.
   - **Rule:** any prefill figure above the compute ceiling is a cache hit until proven otherwise.
     Every request needs a genuinely unique prompt.
 
+### Setup limits read as engine limits
+
+- **"Radiance only reaches 113–157 tok/s with several chats"** (2026-12-05).
+  - **What happened:** the harness sent 8K prompts and counted the reading time as writing time, and the config capped
+    the server at 4 slots. With short prompts and a 16-slot cap, the same model gave 488 tok/s at 4 chats and 1,012 at 16.
+  - **Caught by:** another user's published figure being three times ours.
+  - **Rule:** before calling a number the engine's, check what the harness counts and what the config caps.
+
+### An undervolt called stable because nothing crashed
+
+- **A clean kernel log was taken as proof that −120 mV was safe** (2026-12-04), and the same offset then went onto a
+  second card.
+  - **What happened:** that card rendered 6 of 24 same-seed images differently, with no crash and no kernel message
+    (2026-12-29). The first card passes the same test.
+  - **Rule:** test an offset by comparing deterministic output, per card.
+
 ### Comparisons that weren't like-for-like
 
 - **"The new model is 2.6% faster."** It was measured at 34.7k tokens of context against the old model

@@ -10,6 +10,17 @@ configurations churn, deltas transfer.
 
 | Lever | Swept | Measured effect | Evidence |
 |---|---|---|---|
+| **Engine** (27B, one R9700, no drafter) | llama.cpp Vulkan → Radiance 2.3.0 | prefill **2.5–2.6×** at 8K–150K (1,263 → 3,308; 678 → 1,788); decode 1.1–1.2×; four agents batch instead of two | [16](docs/16-radiance-27b-one-card.md) |
+| **Engine** (Qwen4-35B-A3B, one R9700) | llama.cpp Vulkan → Radiance 2.5.0 | prefill 2.6× at 2K, **4.2× at 128K** (2,483 → 10,468); 4 chats 280 → 489–527 tok/s | [17](docs/17-qwen4-35b-a3b.md) |
+| **A second R9700, model too big for one** (Mistral 5 Nano 95B) | TP=1 → TP=2 | prefill 2.7× at 32K; 8 chats 3.0×; 32 chats **4.5×** (354 → 1,577) | [18](docs/18-two-r9700s.md) |
+| **A second R9700, model fits on one** (27B) | TP=1 → TP=2 | prefill 1.4× at 32K, 1.6× at 128K; decode 1.5×; **KV pool 3.1×** (418,816 → 1,317,936) | [18](docs/18-two-r9700s.md) |
+| **DFlash2 depth** (Radiance, 27B) | off → 3 → 7 → 7 + hybrid | code 44 → 128 → 182 → 183; code edit 44 → 132 → 198 → **237**; prose 44 → 75 → 89 → 83 | [16](docs/16-radiance-27b-one-card.md) §3 |
+| **MTP depth** (Radiance, Qwen4) | 2 → 3 → 4 | 204 → 182 → 167 tok/s single stream; 2 also wins at 32 chats | [17](docs/17-qwen4-35b-a3b.md) §1 |
+| **`checkpoint-draft-window`** (Radiance with a drafter) | off → on, with `prefix-resume: nearest` | a follow-up re-reads 2,959 → 41–79 tokens; 1.07 s → 0.05–0.1 s | [16](docs/16-radiance-27b-one-card.md) §5 |
+| **Pinned first checkpoint** (llama.cpp, hybrid model) | off → on | new chat, same system prompt: 17,272 tokens / 16.5 s → 519 / 0.9 s | [16](docs/16-radiance-27b-one-card.md) §1 |
+| **Undervolt** at 330 W | −50 → −120 mV | prefill +2.1% (Qwen4) / +3.9% (27B); decode unchanged. **Test each card: one gave silent errors at −120** | [17](docs/17-qwen4-35b-a3b.md) §3 · [18](docs/18-two-r9700s.md) §5 |
+| **Memory clock** | 1158 → 1359 MHz (+17%) | decode +11.6% (Qwen4) / +15.4% (27B, no drafter), linear | [17](docs/17-qwen4-35b-a3b.md) §3 |
+| **Diffusion weights** (Qwen-Image Turbo, 1024²) | bf16 → int8 → int4 | 4.95 → **3.25** → 3.62 s | [19](docs/19-image-generation-radiance-vs-comfyui.md) |
 | **Engine**, matched on the same card | llama.cpp (Vulkan) vs vLLM | llama.cpp wins the interactive agent seat via speculation (61.7 tok/s single-stream); vLLM batches far better (28.4 → 346.8 tok/s, 12×) | [02](docs/02-engines-llamacpp-vs-vllm.md) |
 | **Weights format** (single-card regime) | MXFP4 W4A8 (fp8 WMMA) vs Q4_K_S GGUF, same hour at 330 W | PP 3.2–3.6×; decode +26–46%; 4.0× concurrency peak (385.8 vs 95.7 tok/s); quality 18/19 Core-19. **Motivated by one 32 GB card holding a 27B + context; TP=2 removes that pressure** | [13](docs/13-vllm-mxfp4-w4a8-rdna4.md) · [§6f](docs/13-vllm-mxfp4-w4a8-rdna4.md) |
 | **Power cap** (vLLM) | 250 → 330 W, byte-identical config | PP +13.0 / +14.9 / +14.1 % at 2k / 32k / 60k; decode +7.0–7.1 %; concurrent peak 331.4 → 385.8 tok/s (+16 %) | [13](docs/13-vllm-mxfp4-w4a8-rdna4.md) §6b |
@@ -32,6 +43,5 @@ configurations churn, deltas transfer.
 
 **Not swept yet, or blocked** (see [OPEN-PROBLEMS.md](OPEN-PROBLEMS.md)): caps above 330 W are
 tooling-clamped on this card (LACT: 375 W → 330 W); `SPEC=7` was unreachable at TP=1;
-heterogeneous text+image concurrency is unmeasured; **context *allocation* against Qwen's advised 128K floor is unswept** — 131,072 is reachable at TP=1 (233,016 KV tokens, MXFP4 + fp8 KV, no drafter) but **trades away the drafter**; nothing has been measured at that allocation, see [FINDINGS](FINDINGS.md) 2026-09-13; and the undervolt / memory-clock cut
-(MCLK 1450 → 1359 MHz, −50 mV) has no throughput numbers yet — only its stability effect is
-documented ([06](docs/06-power-and-stability.md)).
+heterogeneous text+image concurrency is unmeasured; **context *allocation* against Qwen's advised 128K floor is unswept** — 131,072 is reachable at TP=1 (233,016 KV tokens, MXFP4 + fp8 KV, no drafter) but **trades away the drafter**; nothing has been measured at that allocation, see [FINDINGS](FINDINGS.md) 2026-09-13; and MCLK 1450 MHz was never measured against 1359 (1158–1359 is
+swept in [17 §3](docs/17-qwen4-35b-a3b.md)).

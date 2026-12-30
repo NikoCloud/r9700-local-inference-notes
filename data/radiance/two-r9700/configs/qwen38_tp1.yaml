@@ -1,0 +1,15 @@
+server: {host: 127.0.0.1, port: 8089}
+memory: {gpu-headroom-mib: 160}
+scheduler: {load-timeout: 600s}
+models:
+  qwen3.8-27b:
+    model: /models/qwen3.8-27b-abliterated-orcarouter/qwen3.8-27b-abliterated-orcarouter-iq4r-v4.rad
+    aliases: [nano, default]
+    tp: 1
+    max-num-seqs: 4
+    max-model-len: 262144
+    kv-cache-dtype: i8
+    num-speculative-tokens: 7
+    draft-hybrid: on
+    checkpoint-draft-window: true
+    prefix-resume: nearest

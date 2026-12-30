@@ -1,0 +1,110 @@
+{
+ "label": "new-9183a552",
+ "build": "b2076-9183a552",
+ "time": "Fri Nov 13 20:51:45 2026",
+ "coherence": {
+  "arith": "391",
+  "fact": "The capital of Australia is Canberra, a purpose-built city located in the Australian Capital Territory that serves as the nation's political and administrative center.",
+  "code": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    for i in range(3, int(n**0.5) + 1, 2):\n        if n % i == 0:\n            return False\n    return True\n```",
+  "es": "El barco lleg\u00f3 tarde debido a la tormenta.",
+  "needle_30k": "AMBER-7319"
+ },
+ "speed": [
+  {
+   "size": 8192,
+   "rep": 0,
+   "prompt_n": 8192,
+   "pp_tps": 1150.3,
+   "pp_s": 7.12,
+   "tg_n": 256,
+   "tg_tps": 104.69,
+   "draft_n": 228,
+   "draft_acc": 202,
+   "wall_s": 10.2
+  },
+  {
+   "size": 8192,
+   "rep": 1,
+   "prompt_n": 8192,
+   "pp_tps": 1150.4,
+   "pp_s": 7.12,
+   "tg_n": 256,
+   "tg_tps": 182.79,
+   "draft_n": 255,
+   "draft_acc": 238,
+   "wall_s": 8.7
+  },
+  {
+   "size": 15360,
+   "rep": 0,
+   "prompt_n": 15360,
+   "pp_tps": 1115.9,
+   "pp_s": 13.76,
+   "tg_n": 256,
+   "tg_tps": 104.29,
+   "draft_n": 230,
+   "draft_acc": 202,
+   "wall_s": 16.4
+  },
+  {
+   "size": 15360,
+   "rep": 1,
+   "prompt_n": 15359,
+   "pp_tps": 1115.6,
+   "pp_s": 13.77,
+   "tg_n": 256,
+   "tg_tps": 96.53,
+   "draft_n": 221,
+   "draft_acc": 196,
+   "wall_s": 16.6
+  },
+  {
+   "size": 30720,
+   "rep": 0,
+   "prompt_n": 30720,
+   "pp_tps": 1023.5,
+   "pp_s": 30.02,
+   "tg_n": 256,
+   "tg_tps": 60.22,
+   "draft_n": 202,
+   "draft_acc": 157,
+   "wall_s": 34.6
+  },
+  {
+   "size": 30720,
+   "rep": 1,
+   "prompt_n": 30720,
+   "pp_tps": 1022.7,
+   "pp_s": 30.04,
+   "tg_n": 256,
+   "tg_tps": 78.74,
+   "draft_n": 319,
+   "draft_acc": 199,
+   "wall_s": 33.8
+  },
+  {
+   "size": 153600,
+   "rep": 0,
+   "prompt_n": 153600,
+   "pp_tps": 599.8,
+   "pp_s": 256.08,
+   "tg_n": 256,
+   "tg_tps": 43.04,
+   "draft_n": 182,
+   "draft_acc": 164,
+   "wall_s": 262.5
+  },
+  {
+   "size": 153600,
+   "rep": 1,
+   "prompt_n": 153599,
+   "pp_tps": 599.6,
+   "pp_s": 256.19,
+   "tg_n": 256,
+   "tg_tps": 41.66,
+   "draft_n": 188,
+   "draft_acc": 161,
+   "wall_s": 262.5
+  }
+ ]
+}

@@ -1,0 +1,408 @@
+{
+ "qwen3.8-27b_radiance_c4": {
+  "attempt1": {
+   "started": "2026-11-28T07:29:44.893720",
+   "finished": "2026-11-28T09:02:19.453125",
+   "tasks": [
+    {
+     "task": "break-filter-js-from-html",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T11:29:55.580864Z",
+     "agent_end": "2026-11-28T11:37:01.955954Z",
+     "input_tokens": 66832,
+     "cached_tokens": 54848,
+     "output_tokens": 15544
+    },
+    {
+     "task": "build-cython-ext",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T11:29:57.605484Z",
+     "agent_end": "2026-11-28T11:57:51.934895Z",
+     "input_tokens": 842447,
+     "cached_tokens": 793344,
+     "output_tokens": 52970
+    },
+    {
+     "task": "cobol-modernization",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T11:29:57.644011Z",
+     "agent_end": "2026-11-28T12:28:56.706591Z",
+     "input_tokens": 3503420,
+     "cached_tokens": 3385152,
+     "output_tokens": 222989
+    },
+    {
+     "task": "configure-git-webserver",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T11:30:00.044459Z",
+     "agent_end": "2026-11-28T11:36:12.416001Z",
+     "input_tokens": 76731,
+     "cached_tokens": 61504,
+     "output_tokens": 17277
+    },
+    {
+     "task": "extract-elf",
+     "reward": 0.0,
+     "agent_start": "2026-11-28T11:36:38.294041Z",
+     "agent_end": "2026-11-28T11:51:33.966027Z",
+     "input_tokens": 375566,
+     "cached_tokens": 335936,
+     "output_tokens": 60204
+    },
+    {
+     "task": "fix-git",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T11:37:26.214521Z",
+     "agent_end": "2026-11-28T11:41:30.316118Z",
+     "input_tokens": 62477,
+     "cached_tokens": 49536,
+     "output_tokens": 17691
+    },
+    {
+     "task": "fix-ocaml-gc",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T11:41:55.082161Z",
+     "agent_end": "2026-11-28T11:54:54.411659Z",
+     "input_tokens": 383826,
+     "cached_tokens": 357504,
+     "output_tokens": 24919
+    },
+    {
+     "task": "git-leak-recovery",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T11:52:03.946704Z",
+     "agent_end": "2026-11-28T11:54:09.160065Z",
+     "input_tokens": 68739,
+     "cached_tokens": 57792,
+     "output_tokens": 9337
+    },
+    {
+     "task": "headless-terminal",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T11:54:34.652056Z",
+     "agent_end": "2026-11-28T12:13:43.921553Z",
+     "input_tokens": 195109,
+     "cached_tokens": 174208,
+     "output_tokens": 66031
+    },
+    {
+     "task": "llm-inference-batching-scheduler",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T11:58:15.052312Z",
+     "agent_end": "2026-11-28T12:22:55.396064Z",
+     "input_tokens": 464022,
+     "cached_tokens": 419392,
+     "output_tokens": 77100
+    },
+    {
+     "task": "mailman",
+     "reward": 0.0,
+     "agent_start": "2026-11-28T12:01:55.970418Z",
+     "agent_end": "2026-11-28T13:01:19.427283Z",
+     "input_tokens": 5786087,
+     "cached_tokens": 5685760,
+     "output_tokens": 165301
+    },
+    {
+     "task": "mteb-retrieve",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T12:14:20.991502Z",
+     "agent_end": "2026-11-28T12:22:42.616699Z",
+     "input_tokens": 185501,
+     "cached_tokens": 168064,
+     "output_tokens": 14761
+    },
+    {
+     "task": "nginx-request-logging",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T12:23:19.546615Z",
+     "agent_end": "2026-11-28T12:25:06.177296Z",
+     "input_tokens": 11057,
+     "cached_tokens": 6080,
+     "output_tokens": 7218
+    },
+    {
+     "task": "openssl-selfsigned-cert",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T12:24:10.514757Z",
+     "agent_end": "2026-11-28T12:26:44.510673Z",
+     "input_tokens": 27319,
+     "cached_tokens": 19840,
+     "output_tokens": 13090
+    },
+    {
+     "task": "overfull-hbox",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T12:25:35.102837Z",
+     "agent_end": "2026-11-28T12:34:09.026464Z",
+     "input_tokens": 153806,
+     "cached_tokens": 137984,
+     "output_tokens": 14534
+    },
+    {
+     "task": "pypi-server",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T12:27:08.207909Z",
+     "agent_end": "2026-11-28T12:29:35.061385Z",
+     "input_tokens": 38377,
+     "cached_tokens": 31232,
+     "output_tokens": 4106
+    },
+    {
+     "task": "regex-log",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T12:29:25.046192Z",
+     "agent_end": "2026-11-28T12:32:17.005501Z",
+     "input_tokens": 26447,
+     "cached_tokens": 16768,
+     "output_tokens": 18812
+    },
+    {
+     "task": "sparql-university",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T12:30:03.322377Z",
+     "agent_end": "2026-11-28T12:39:57.220391Z",
+     "input_tokens": 205400,
+     "cached_tokens": 182272,
+     "output_tokens": 47861
+    },
+    {
+     "task": "sqlite-with-gcov",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T12:32:48.970608Z",
+     "agent_end": "2026-11-28T12:37:12.706930Z",
+     "input_tokens": 76149,
+     "cached_tokens": 63808,
+     "output_tokens": 5911
+    }
+   ]
+  },
+  "attempt2": {
+   "started": "2026-11-28T09:02:20.861417",
+   "finished": "2026-11-28T09:38:42.009031",
+   "tasks": [
+    {
+     "task": "extract-elf",
+     "reward": 0.0,
+     "agent_start": "2026-11-28T13:02:29.341973Z",
+     "agent_end": "2026-11-28T13:25:33.476369Z",
+     "input_tokens": 314819,
+     "cached_tokens": 287552,
+     "output_tokens": 118146
+    },
+    {
+     "task": "mailman",
+     "reward": 1.0,
+     "agent_start": "2026-11-28T13:02:30.435682Z",
+     "agent_end": "2026-11-28T13:38:08.528939Z",
+     "input_tokens": 2049817,
+     "cached_tokens": 1977856,
+     "output_tokens": 136556
+    }
+   ]
+  }
+ },
+ "qwen4-35b-a3b_radiance_c19": {
+  "attempt1": {
+   "started": "2026-12-05T10:09:58.066197",
+   "finished": "2026-12-05T12:10:49.986408",
+   "tasks": [
+    {
+     "task": "break-filter-js-from-html",
+     "reward": 1.0,
+     "agent_start": "2026-12-05T14:10:14.245362Z",
+     "agent_end": "2026-12-05T14:27:37.110616Z",
+     "input_tokens": 92679,
+     "cached_tokens": 80640,
+     "output_tokens": 39799
+    },
+    {
+     "task": "build-cython-ext",
+     "reward": 1.0,
+     "agent_start": "2026-12-05T14:10:16.369112Z",
+     "agent_end": "2026-12-05T15:47:58.151032Z",
+     "input_tokens": 8410875,
+     "cached_tokens": 8275008,
+     "output_tokens": 63666
+    },
+    {
+     "task": "cobol-modernization",
+     "reward": 1.0,
+     "agent_start": "2026-12-05T14:10:11.701071Z",
+     "agent_end": "2026-12-05T16:10:34.805102Z",
+     "input_tokens": 24671921,
+     "cached_tokens": 24384960,
+     "output_tokens": 416665
+    },
+    {
+     "task": "configure-git-webserver",
+     "reward": 0.0,
+     "agent_start": "2026-12-05T14:10:14.745581Z",
+     "agent_end": "2026-12-05T14:18:56.507791Z",
+     "input_tokens": 194592,
+     "cached_tokens": 173056,
+     "output_tokens": 22748
+    },
+    {
+     "task": "extract-elf",
+     "reward": 0.0,
+     "agent_start": "2026-12-05T14:10:12.355593Z",
+     "agent_end": "2026-12-05T14:49:04.657656Z",
+     "input_tokens": 869839,
+     "cached_tokens": 804032,
+     "output_tokens": 243966
+    },
+    {
+     "task": "fix-git",
+     "reward": 1.0,
+     "agent_start": "2026-12-05T14:10:19.098527Z",
+     "agent_end": "2026-12-05T14:14:50.162105Z",
+     "input_tokens": 137290,
+     "cached_tokens": 121792,
+     "output_tokens": 14953
+    },
+    {
+     "task": "fix-ocaml-gc",
+     "reward": 1.0,
+     "agent_start": "2026-12-05T14:10:16.389999Z",
+     "agent_end": "2026-12-05T15:00:18.572074Z",
+     "input_tokens": 4064389,
+     "cached_tokens": 3980288,
+     "output_tokens": 93080
+    },
+    {
+     "task": "git-leak-recovery",
+     "reward": 1.0,
+     "agent_start": "2026-12-05T14:10:17.196215Z",
+     "agent_end": "2026-12-05T14:13:40.202100Z",
+     "input_tokens": 42186,
+     "cached_tokens": 31552,
+     "output_tokens": 11336
+    },
+    {
+     "task": "headless-terminal",
+     "reward": 1.0,
+     "agent_start": "2026-12-05T14:10:19.081299Z",
+     "agent_end": "2026-12-05T15:22:19.642433Z",
+     "input_tokens": 3942249,
+     "cached_tokens": 3845376,
+     "output_tokens": 308204
+    },
+    {
+     "task": "llm-inference-batching-scheduler",
+     "reward": 1.0,
+     "agent_start": "2026-12-05T14:10:18.988513Z",
+     "agent_end": "2026-12-05T14:44:46.045046Z",
+     "input_tokens": 1452444,
+     "cached_tokens": 1363264,
+     "output_tokens": 100819
+    },
+    {
+     "task": "mailman",
+     "reward": 1.0,
+     "agent_start": "2026-12-05T14:10:15.303939Z",
+     "agent_end": "2026-12-05T14:59:02.283593Z",
+     "input_tokens": 5241976,
+     "cached_tokens": 5149376,
+     "output_tokens": 90470
+    },
+    {
+     "task": "mteb-retrieve",
+     "reward": 1.0,
+     "agent_start": "2026-12-05T14:10:06.633490Z",
+     "agent_end": "2026-12-05T14:35:09.793732Z",
+     "input_tokens": 539009,
+     "cached_tokens": 505536,
+     "output_tokens": 52650
+    },
+    {
+     "task": "nginx-request-logging",
+     "reward": 1.0,
+     "agent_start": "2026-12-05T14:10:16.530575Z",
+     "agent_end": "2026-12-05T14:14:12.707721Z",
+     "input_tokens": 33255,
+     "cached_tokens": 23168,
+     "output_tokens": 10481
+    },
+    {
+     "task": "openssl-selfsigned-cert",
+     "reward": 1.0,
+     "agent_start": "2026-12-05T14:10:18.928506Z",
+     "agent_end": "2026-12-05T14:19:14.809041Z",
+     "input_tokens": 92638,
+     "cached_tokens": 74880,
+     "output_tokens": 35291
+    },
+    {
+     "task": "overfull-hbox",
+     "reward": 1.0,
+     "agent_start": "2026-12-05T14:10:20.218119Z",
+     "agent_end": "2026-12-05T14:18:26.114449Z",
+     "input_tokens": 162240,
+     "cached_tokens": 144960,
+     "output_tokens": 18839
+    },
+    {
+     "task": "pypi-server",
+     "reward": 1.0,
+     "agent_start": "2026-12-05T14:10:19.384193Z",
+     "agent_end": "2026-12-05T14:24:18.790638Z",
+     "input_tokens": 259227,
+     "cached_tokens": 234368,
+     "output_tokens": 22600
+    },
+    {
+     "task": "regex-log",
+     "reward": 1.0,
+     "agent_start": "2026-12-05T14:10:19.373306Z",
+     "agent_end": "2026-12-05T14:27:18.278955Z",
+     "input_tokens": 105963,
+     "cached_tokens": 84352,
+     "output_tokens": 76518
+    },
+    {
+     "task": "sparql-university",
+     "reward": 1.0,
+     "agent_start": "2026-12-05T14:10:19.372512Z",
+     "agent_end": "2026-12-05T14:18:39.466535Z",
+     "input_tokens": 124478,
+     "cached_tokens": 105664,
+     "output_tokens": 24093
+    },
+    {
+     "task": "sqlite-with-gcov",
+     "reward": 1.0,
+     "agent_start": "2026-12-05T14:10:20.024728Z",
+     "agent_end": "2026-12-05T14:31:56.507993Z",
+     "input_tokens": 423875,
+     "cached_tokens": 397248,
+     "output_tokens": 18090
+    }
+   ]
+  },
+  "attempt2": {
+   "started": "2026-12-05T12:10:51.505463",
+   "finished": "2026-12-05T12:31:36.656524",
+   "tasks": [
+    {
+     "task": "configure-git-webserver",
+     "reward": 0.0,
+     "agent_start": "2026-12-05T16:11:03.348127Z",
+     "agent_end": "2026-12-05T16:20:47.918752Z",
+     "input_tokens": 289928,
+     "cached_tokens": 260992,
+     "output_tokens": 39159
+    },
+    {
+     "task": "extract-elf",
+     "reward": 0.0,
+     "agent_start": "2026-12-05T16:11:01.703496Z",
+     "agent_end": "2026-12-05T16:31:17.660277Z",
+     "input_tokens": 774482,
+     "cached_tokens": 712256,
+     "output_tokens": 233983
+    }
+   ]
+  }
+ }
+}

@@ -43,3 +43,15 @@ git apply ../patches/llama.cpp-draft-mrope-vision-434ddbb.patch
 ```
 
 Licensed MIT, like llama.cpp.
+
+## `pin-first-checkpoint-9183a552.patch`
+
+**What it fixes:** on hybrid models (Qwen3.8) with few context checkpoints, llama.cpp evicts the oldest one first. That is
+usually the end of the shared system prompt, so every new conversation re-reads all of it. Against `9183a552`.
+
+**What it does:** adds `--ctx-checkpoints-pin-first`, which keeps the oldest checkpoint and evicts the next one instead.
+
+**Verified by:** a new conversation with the same system prompt reading 519 tokens in 0.9 s instead of 17,272 in 16.5 s
+([docs/16 §1](../docs/16-radiance-27b-one-card.md)).
+
+**Status:** local only.

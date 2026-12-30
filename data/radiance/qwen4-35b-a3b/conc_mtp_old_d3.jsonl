@@ -1,0 +1,5 @@
+{"label": "mtp-old-d3", "n": 1, "wall": 2.8, "agg_wall": 184.3, "agg_overlap": 188.5, "overlap_s": 2.7, "ttft_min_max": [0.06, 0.06], "per_stream_tg": [188.1]}
+{"label": "mtp-old-d3", "n": 4, "wall": 4.5, "agg_wall": 459.0, "agg_overlap": 477.4, "overlap_s": 4.1, "ttft_min_max": [0.05, 0.12], "per_stream_tg": [123.4, 118.0, 120.8, 117.7]}
+{"label": "mtp-old-d3", "n": 8, "wall": 6.7, "agg_wall": 611.3, "agg_overlap": 635.8, "overlap_s": 6.0, "ttft_min_max": [0.05, 0.17], "per_stream_tg": [78.4, 81.2, 78.3, 81.9, 80.5, 78.7, 79.8, 85.7]}
+{"label": "mtp-old-d3", "n": 16, "wall": 9.8, "agg_wall": 833.2, "agg_overlap": 870.5, "overlap_s": 8.7, "ttft_min_max": [0.05, 0.53], "per_stream_tg": [52.7, 53.2, 54.5, 53.7, 54.7, 55.5, 55.7, 55.0, 55.3, 54.2, 56.6, 55.8, 55.4, 56.0, 55.9, 55.8]}
+{"label": "mtp-old-d3", "n": 32, "wall": 14.7, "agg_wall": 1117.2, "agg_overlap": 1193.3, "overlap_s": 12.0, "ttft_min_max": [0.05, 1.19], "per_stream_tg": [37.8, 36.4, 37.4, 36.6, 37.7, 37.1, 37.1, 37.0, 37.9, 39.3, 36.3, 37.8, 37.1, 37.3, 38.0, 36.8, 37.3, 37.1, 37.6, 36.7, 38.8, 38.8, 38.2, 37.5, 39.6, 39.0, 38.2, 38.8, 37.9, 38.2, 39.8, 38.1]}

@@ -1,0 +1,7 @@
+{"label": "mistral-tp1-512k-s16", "n": 1, "wall": 10.3, "agg_wall": 49.9, "agg_overlap": 53.0, "overlap_s": 9.7, "ttft_min_max": [0.61, 0.61], "per_stream_tg": [52.7]}
+{"label": "mistral-tp1-512k-s16", "n": 1, "wall": 7.7, "agg_wall": 66.2, "agg_overlap": 70.2, "overlap_s": 7.3, "ttft_min_max": [0.44, 0.44], "per_stream_tg": [69.7]}
+{"label": "mistral-tp1-512k-s16", "n": 1, "wall": 5.6, "agg_wall": 90.8, "agg_overlap": 97.0, "overlap_s": 5.3, "ttft_min_max": [0.36, 0.36], "per_stream_tg": [96.4]}
+{"label": "mistral-tp1-512k-s16", "n": 2, "wall": 7.8, "agg_wall": 131.9, "agg_overlap": 140.0, "overlap_s": 7.3, "ttft_min_max": [0.46, 0.46], "per_stream_tg": [69.7, 69.6]}
+{"label": "mistral-tp1-512k-s16", "n": 4, "wall": 11.7, "agg_wall": 175.0, "agg_overlap": 193.7, "overlap_s": 9.8, "ttft_min_max": [0.94, 0.99], "per_stream_tg": [46.0, 47.5, 48.1, 51.7]}
+{"label": "mistral-tp1-512k-s16", "n": 8, "wall": 18.7, "agg_wall": 218.5, "agg_overlap": 252.2, "overlap_s": 15.3, "ttft_min_max": [2.27, 2.37], "per_stream_tg": [31.4, 29.4, 31.3, 31.2, 31.0, 31.5, 33.1, 32.4]}
+{"label": "mistral-tp1-512k-s16", "n": 16, "wall": 28.4, "agg_wall": 288.0, "agg_overlap": 336.4, "overlap_s": 21.7, "ttft_min_max": [2.28, 4.23], "per_stream_tg": [20.4, 19.3, 20.4, 20.2, 20.1, 19.5, 21.2, 20.1, 21.6, 20.4, 21.4, 20.5, 20.0, 20.5, 19.6, 21.6]}

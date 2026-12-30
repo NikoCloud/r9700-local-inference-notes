@@ -9,6 +9,8 @@ of what's below is shaped by that mismatch.
 - **vLLM pipeline parallel (PP=2):** works, and is a *capacity* lever.
 - **vLLM tensor parallel (TP=2):** faster than one card, but its context is capped by the smaller card, and
   on the mixed pair it breaks in a kernel.
+- **Update 2026-12-12:** Radiance does run TP=2 on this mixed pair, at +9% prefill and +57% decode over the R9700 alone
+  ([17 §5](17-qwen4-35b-a3b.md)). For two matched R9700s see [18](18-two-r9700s.md).
 - **Power:** multi-GPU vLLM coincided with the machine's hard power-offs ([06](06-power-and-stability.md)).
 
 ## llama.cpp

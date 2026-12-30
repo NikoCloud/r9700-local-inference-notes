@@ -1,0 +1,4 @@
+{"label": "rad-d0-s16", "n": 1, "wall": 3.5, "agg_wall": 145.2, "agg_overlap": 149.5, "overlap_s": 3.4, "ttft_min_max": [0.1, 0.1], "per_stream_tg": [149.2]}
+{"label": "rad-d0-s16", "n": 4, "wall": 5.0, "agg_wall": 409.7, "agg_overlap": 420.8, "overlap_s": 4.8, "ttft_min_max": [0.07, 0.15], "per_stream_tg": [105.3, 104.0, 105.3, 105.3]}
+{"label": "rad-d0-s16", "n": 8, "wall": 6.8, "agg_wall": 603.3, "agg_overlap": 619.6, "overlap_s": 6.6, "ttft_min_max": [0.07, 0.2], "per_stream_tg": [77.6, 76.3, 77.6, 77.6, 77.6, 77.6, 77.6, 77.6]}
+{"label": "rad-d0-s16", "n": 16, "wall": 9.2, "agg_wall": 890.5, "agg_overlap": 926.8, "overlap_s": 8.7, "ttft_min_max": [0.07, 0.42], "per_stream_tg": [56.6, 57.6, 57.6, 57.6, 57.6, 57.6, 57.6, 57.6, 57.6, 57.6, 58.2, 58.2, 58.2, 58.2, 58.2, 58.2]}

@@ -1,0 +1,3 @@
+{"label": "nano-tp1-iq8r", "n": 1, "wall": 5.7, "agg_wall": 90.3, "agg_overlap": 96.7, "overlap_s": 5.3, "ttft_min_max": [0.37, 0.37], "per_stream_tg": [96.1]}
+{"label": "nano-tp1-iq8r", "n": 2, "wall": 7.6, "agg_wall": 135.3, "agg_overlap": 150.3, "overlap_s": 6.6, "ttft_min_max": [0.64, 0.67], "per_stream_tg": [73.8, 73.7]}
+{"label": "nano-tp1-iq8r", "n": 4, "wall": 11.3, "agg_wall": 181.1, "agg_overlap": 200.9, "overlap_s": 9.8, "ttft_min_max": [0.93, 0.98], "per_stream_tg": [51.3, 47.8, 51.9, 49.2]}

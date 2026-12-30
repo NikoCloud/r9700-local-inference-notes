@@ -150,3 +150,22 @@ harness's own character counts).
 
 Core-19's own per-step reasoning lives in each trial's ATIF `trajectory.json` in the runner's job directories
 (not copied here; they're large).
+
+## `radiance/`: Radiance, Qwen4, two R9700s and images, 2026-11-13 to 2026-12-29 ([docs/16](../docs/16-radiance-27b-one-card.md)–[19](../docs/19-image-generation-radiance-vs-comfyui.md))
+
+Generated text, prompts and machine paths are removed; values are untouched. Harnesses: [../scripts/radiance](../scripts/radiance).
+
+| Folder | What it is |
+|---|---|
+| `27b-one-card/` | Speed by depth for two llama.cpp builds, llama.cpp without a drafter and Radiance (stock and abliterated); the 32K-history concurrency runs; the DFlash2 sweep. |
+| `qwen4-35b-a3b/` | `ladder_*`: prefill (`pp`) and decode (`tg`) by depth. `conc_*`: short-prompt concurrency. `ladder_grid_*` and `grid_*`: undervolt × memory clock. `build_ab_*`: Radiance 2.3.0 vs 2.5.0. |
+| `two-r9700/` | `ladder_*` and `conc_*` for one and two cards, `deep.jsonl` (hidden-code runs), `conc_loaded.jsonl` (16 chats × 32K), power logs, and the server configs. |
+| `images/` | Qwen-Image-2.1-Turbo timings and the same-seed undervolt logs. |
+| `core19/` | Per-task results of both Core-19 runs: reward, times, tokens. |
+| `charts/` | The front-page charts, light and dark. Rebuild with `python scripts/radiance/build_charts.py`. |
+
+**Field notes:**
+- **`agg_overlap`** counts tokens only while every chat was writing, and is the total quoted in the docs. `agg_wall` divides all tokens by the whole run.
+- **`tg_tok_s_server` in `two-r9700/ladder_*` is not a usable decode speed.** The prompt is random words and the model is forced to keep writing, so drafts are accepted far too often. Use the `conc_*` files.
+- In the `conc` rows written by `ab.py`, `agg` includes the time spent reading 8K prompts.
+- `mistral` files are Mistral 5 Nano 95B; `prod` in a name means the config, not a live server. In power logs `PC` and `ASUS` are the two R9700s; the columns are busy %, watts, hot spot °C, fan rpm, core clock (first four digits only), VRAM MiB.

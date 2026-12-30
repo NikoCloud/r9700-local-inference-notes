@@ -1,0 +1,4 @@
+{"label": "nano-tp2", "n": 1, "wall": 2.7, "agg_wall": 186.3, "agg_overlap": 192.1, "overlap_s": 2.7, "ttft_min_max": [0.08, 0.08], "per_stream_tg": [191.0]}
+{"label": "nano-tp2", "n": 2, "wall": 3.3, "agg_wall": 308.1, "agg_overlap": 318.0, "overlap_s": 3.2, "ttft_min_max": [0.08, 0.08], "per_stream_tg": [157.0, 160.6]}
+{"label": "nano-tp2", "n": 4, "wall": 4.3, "agg_wall": 477.7, "agg_overlap": 503.9, "overlap_s": 3.9, "ttft_min_max": [0.13, 0.14], "per_stream_tg": [129.7, 122.9, 126.2, 123.8]}
+{"label": "nano-tp2", "n": 8, "wall": 5.7, "agg_wall": 713.1, "agg_overlap": 762.1, "overlap_s": 5.0, "ttft_min_max": [0.19, 0.21], "per_stream_tg": [96.4, 92.0, 96.7, 96.1, 101.1, 94.9, 95.4, 94.9]}

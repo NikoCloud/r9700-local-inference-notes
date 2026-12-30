@@ -1,0 +1,15 @@
+{"fan": "curve", "size": "32k", "pp": 2868.9, "n": 32530, "sclk": 2518, "watts": 323, "tj_max": 83, "tmem_max": 62, "rd_rpm": 843}
+{"fan": "curve", "size": "64k", "pp": 2467.3, "n": 65030, "sclk": 2467, "watts": 330, "tj_max": 91, "tmem_max": 70, "rd_rpm": 844}
+{"fan": "curve", "size": "64k", "pp": 2449.8, "n": 65027, "sclk": 2438, "watts": 330, "tj_max": 94, "tmem_max": 74, "rd_rpm": 841}
+{"fan": "curve", "size": "64k", "pp": 2434.6, "n": 65026, "sclk": 2429, "watts": 329, "tj_max": 96, "tmem_max": 76, "rd_rpm": 844}
+{"fan": "curve", "size": "128k", "pp": 1926.5, "n": 130028, "sclk": 2489, "watts": 329, "tj_max": 100, "tmem_max": 77, "rd_rpm": 842}
+{"fan": 0.5, "size": "32k", "pp": 2851.4, "n": 32530, "sclk": 2450, "watts": 328, "tj_max": 87, "tmem_max": 68, "rd_rpm": 1750}
+{"fan": 0.5, "size": "64k", "pp": 2456.1, "n": 65028, "sclk": 2442, "watts": 330, "tj_max": 93, "tmem_max": 72, "rd_rpm": 1745}
+{"fan": 0.5, "size": "64k", "pp": 2441.4, "n": 65030, "sclk": 2439, "watts": 329, "tj_max": 95, "tmem_max": 76, "rd_rpm": 1746}
+{"fan": 0.5, "size": "64k", "pp": 2428.9, "n": 65029, "sclk": 2413, "watts": 329, "tj_max": 96, "tmem_max": 77, "rd_rpm": 1744}
+{"fan": 0.5, "size": "128k", "pp": 1923.9, "n": 130030, "sclk": 2486, "watts": 328, "tj_max": 100, "tmem_max": 78, "rd_rpm": 1745}
+{"fan": 0.6, "size": "32k", "pp": 2849.7, "n": 32528, "sclk": 2459, "watts": 335, "tj_max": 86, "tmem_max": 68, "rd_rpm": 2088}
+{"fan": 0.6, "size": "64k", "pp": 2454.0, "n": 65030, "sclk": 2443, "watts": 331, "tj_max": 94, "tmem_max": 72, "rd_rpm": 2088}
+{"fan": 0.6, "size": "64k", "pp": 2439.7, "n": 65030, "sclk": 2426, "watts": 328, "tj_max": 95, "tmem_max": 75, "rd_rpm": 2088}
+{"fan": 0.6, "size": "64k", "pp": 2433.3, "n": 65028, "sclk": 2417, "watts": 328, "tj_max": 96, "tmem_max": 76, "rd_rpm": 2087}
+{"fan": 0.6, "size": "128k", "pp": 1927.3, "n": 130028, "sclk": 2499, "watts": 329, "tj_max": 99, "tmem_max": 78, "rd_rpm": 2082}

@@ -1,0 +1,140 @@
+[
+ {
+  "label": "radiance-c-d0",
+  "history": 32768,
+  "streams": 1,
+  "wall_s": 7.11,
+  "agg_tokens_out_per_s": 36.0,
+  "agg_pp_tps": 2347.2,
+  "mean_req_tg_tps": 41.0,
+  "mean_req_pp_tps": 2349.4,
+  "ttft_min_max_s": [
+   0.89,
+   0.89
+  ],
+  "recomputed_tokens": [
+   2089
+  ],
+  "rows": [
+   {
+    "i": 0,
+    "start": 0.0002219676971435547,
+    "end": 7.110717296600342,
+    "prompt_n": 2089,
+    "cache_n": 32768,
+    "ttft_s": 0.89,
+    "pp_tps": 2349.4,
+    "tg_n": 256,
+    "tg_tps": 41.0
+   }
+  ]
+ },
+ {
+  "label": "radiance-c-d0",
+  "history": 32768,
+  "streams": 2,
+  "wall_s": 10.82,
+  "agg_tokens_out_per_s": 47.3,
+  "agg_pp_tps": 1384.4,
+  "mean_req_tg_tps": 34.7,
+  "mean_req_pp_tps": 1518.9,
+  "ttft_min_max_s": [
+   0.89,
+   3.02
+  ],
+  "recomputed_tokens": [
+   2092,
+   2089
+  ],
+  "rows": [
+   {
+    "i": 0,
+    "start": 0.0001685619354248047,
+    "end": 8.741746664047241,
+    "prompt_n": 2092,
+    "cache_n": 32768,
+    "ttft_s": 0.89,
+    "pp_tps": 2345.1,
+    "tg_n": 256,
+    "tg_tps": 32.5
+   },
+   {
+    "i": 1,
+    "start": 0.0008072853088378906,
+    "end": 10.822971105575562,
+    "prompt_n": 2089,
+    "cache_n": 32768,
+    "ttft_s": 3.02,
+    "pp_tps": 692.8,
+    "tg_n": 256,
+    "tg_tps": 36.9
+   }
+  ]
+ },
+ {
+  "label": "radiance-c-d0",
+  "history": 32768,
+  "streams": 4,
+  "wall_s": 15.58,
+  "agg_tokens_out_per_s": 65.7,
+  "agg_pp_tps": 1107.8,
+  "mean_req_tg_tps": 29.6,
+  "mean_req_pp_tps": 558.3,
+  "ttft_min_max_s": [
+   1.76,
+   7.54
+  ],
+  "recomputed_tokens": [
+   2087,
+   2091,
+   2090,
+   2085
+  ],
+  "rows": [
+   {
+    "i": 0,
+    "start": 0.0001666545867919922,
+    "end": 11.591581106185913,
+    "prompt_n": 2087,
+    "cache_n": 32768,
+    "ttft_s": 1.76,
+    "pp_tps": 1188.3,
+    "tg_n": 256,
+    "tg_tps": 25.9
+   },
+   {
+    "i": 1,
+    "start": 0.0007557868957519531,
+    "end": 15.581151008605957,
+    "prompt_n": 2091,
+    "cache_n": 32768,
+    "ttft_s": 7.54,
+    "pp_tps": 277.4,
+    "tg_n": 256,
+    "tg_tps": 31.7
+   },
+   {
+    "i": 2,
+    "start": 0.0012395381927490234,
+    "end": 13.254216194152832,
+    "prompt_n": 2090,
+    "cache_n": 32768,
+    "ttft_s": 4.79,
+    "pp_tps": 436.5,
+    "tg_n": 256,
+    "tg_tps": 30.1
+   },
+   {
+    "i": 3,
+    "start": 0.0020987987518310547,
+    "end": 14.623916625976562,
+    "prompt_n": 2085,
+    "cache_n": 32768,
+    "ttft_s": 6.3,
+    "pp_tps": 331.1,
+    "tg_n": 256,
+    "tg_tps": 30.7
+   }
+  ]
+ }
+]

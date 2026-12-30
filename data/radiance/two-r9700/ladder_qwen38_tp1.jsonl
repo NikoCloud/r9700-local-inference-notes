@@ -1,0 +1,4 @@
+{"size": 2048, "prompt_tokens": 2086, "ttft_s": 0.61, "pp_tok_s_server": 3434, "pp_tok_s_ttft": 3402, "tg_tok_s_server": 215.8, "tg_tok_s_wall": 33.8}
+{"size": 8192, "prompt_tokens": 8127, "ttft_s": 2.37, "pp_tok_s_server": 3431, "pp_tok_s_ttft": 3429, "tg_tok_s_server": 97.3, "tg_tok_s_wall": 33.6}
+{"size": 32768, "prompt_tokens": 32491, "ttft_s": 10.82, "pp_tok_s_server": 3005, "pp_tok_s_ttft": 3004, "tg_tok_s_server": 82.7, "tg_tok_s_wall": 31.8}
+{"size": 131072, "prompt_tokens": 129279, "ttft_s": 65.44, "pp_tok_s_server": 1976, "pp_tok_s_ttft": 1976, "tg_tok_s_server": 68.2, "tg_tok_s_wall": 26.7}

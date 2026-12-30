@@ -1,0 +1,4 @@
+{"label": "tp2-d2-262144", "n": 1, "wall": 1.7, "agg_wall": 300.3, "agg_overlap": 310.1, "overlap_s": 1.7, "ttft_min_max": [0.05, 0.05], "per_stream_tg": [309.4]}
+{"label": "tp2-d2-262144", "n": 4, "wall": 2.7, "agg_wall": 772.3, "agg_overlap": 825.1, "overlap_s": 2.2, "ttft_min_max": [0.05, 0.11], "per_stream_tg": [220.6, 201.3, 206.9, 201.8]}
+{"label": "tp2-d2-262144", "n": 8, "wall": 4.1, "agg_wall": 998.4, "agg_overlap": 1047.4, "overlap_s": 3.8, "ttft_min_max": [0.05, 0.17], "per_stream_tg": [130.5, 131.0, 130.7, 133.8, 130.0, 131.7, 131.3, 131.3]}
+{"label": "tp2-d2-262144", "n": 16, "wall": 6.2, "agg_wall": 1313.4, "agg_overlap": 1411.0, "overlap_s": 5.1, "ttft_min_max": [0.05, 0.5], "per_stream_tg": [94.6, 87.0, 85.3, 85.9, 90.1, 91.7, 86.0, 87.4, 89.0, 91.2, 89.0, 89.2, 90.3, 92.0, 91.0, 93.2]}

@@ -1,0 +1,10 @@
+| model                          |       size |     params | backend    | ngl | n_batch | n_ubatch | type_k | type_v |  fa | dev          | ot                    |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -------: | -----: | -----: | --: | ------------ | --------------------- | --------------: | -------------------: |
+| qwen4exp 35B.A3B Q4_K - Medium |  33.74 GiB |    56.38 B | Vulkan     | 999 |    4096 |      512 |   q8_0 |   q8_0 |   1 | Vulkan0      | per_layer_token_embd=CPU |          pp8192 |       4014.86 ± 8.07 |
+| qwen4exp 35B.A3B Q4_K - Medium |  33.74 GiB |    56.38 B | Vulkan     | 999 |    4096 |      512 |   q8_0 |   q8_0 |   1 | Vulkan0      | per_layer_token_embd=CPU | pp8192 @ d32768 |      2688.50 ± 13.10 |
+| qwen4exp 35B.A3B Q4_K - Medium |  33.74 GiB |    56.38 B | Vulkan     | 999 |    4096 |     1024 |   q8_0 |   q8_0 |   1 | Vulkan0      | per_layer_token_embd=CPU |          pp8192 |       4226.50 ± 2.91 |
+| qwen4exp 35B.A3B Q4_K - Medium |  33.74 GiB |    56.38 B | Vulkan     | 999 |    4096 |     1024 |   q8_0 |   q8_0 |   1 | Vulkan0      | per_layer_token_embd=CPU | pp8192 @ d32768 |       2819.94 ± 2.88 |
+| qwen4exp 35B.A3B Q4_K - Medium |  33.74 GiB |    56.38 B | Vulkan     | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | Vulkan0      | per_layer_token_embd=CPU |          pp8192 |      4220.40 ± 14.84 |
+| qwen4exp 35B.A3B Q4_K - Medium |  33.74 GiB |    56.38 B | Vulkan     | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | Vulkan0      | per_layer_token_embd=CPU | pp8192 @ d32768 |       2719.10 ± 6.88 |
+| qwen4exp 35B.A3B Q4_K - Medium |  33.74 GiB |    56.38 B | Vulkan     | 999 |    4096 |     4096 |   q8_0 |   q8_0 |   1 | Vulkan0      | per_layer_token_embd=CPU |          pp8192 |       4239.94 ± 5.18 |
+| qwen4exp 35B.A3B Q4_K - Medium |  33.74 GiB |    56.38 B | Vulkan     | 999 |    4096 |     4096 |   q8_0 |   q8_0 |   1 | Vulkan0      | per_layer_token_embd=CPU | pp8192 @ d32768 |       2635.05 ± 6.55 |
