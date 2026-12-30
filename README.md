@@ -240,7 +240,9 @@ The full list, with how each was caught, is in **[MISTAKES.md](MISTAKES.md)**.
 
 - **Radiance can hang the card.** Version 2.9.0 did it twice in a day under load. 2.14.0 hasn't so far, but we haven't soaked it.
 - **vLLM can't split a model across an R9700 and an RX 9070 XT.** It crashes in a math kernel.
-- **We don't know what a compressed context costs in accuracy** on very long chats. We've only measured that it doesn't cost speed.
+- **A compressed context isn't quite free, and we've only checked one model.** On Qwen4, storing it in 8 bits still found every
+  hidden fact up to 256K tokens, but the model's top choice for the next word changed about 8% of the time.
+  [Details](docs/17-qwen4-35b-a3b.md). Qwen3.8 and Mistral are untested.
 
 The whole list, with next steps: **[OPEN-PROBLEMS.md](OPEN-PROBLEMS.md)**.
 

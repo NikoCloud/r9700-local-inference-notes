@@ -91,7 +91,25 @@ passed first time. It used 50.9M input and 1.66M output tokens in the first roun
 ([docs/16 §7](16-radiance-27b-one-card.md)): it gets there by taking more steps. One run each, so one task of difference
 is within chance.
 
+## 7. What the 8-bit context costs
+
+Everything above uses i8 KV. On 2026-12-05 it was compared with uncompressed bf16 KV on Radiance 2.5.0, on a development
+build that also added experimental KV formats. Deterministic mode, 1,023 scored tokens at each of five depths from 4K to 256K:
+
+| | bf16 | i8 |
+|---|---|---|
+| Mean KL from bf16 | ~10⁻¹⁰ (two bf16 runs) | **0.050** |
+| Same top choice for the next token | 100% | 91.6% |
+| Perplexity | 8.045 | 7.995 |
+| Hidden facts found, 32K to 256K | 10 of 10 | 30 of 30 |
+| Prefill / decode at 128K | 9,334 / 139 | 10,126 / 141 |
+
+- KL doesn't grow steadily with depth: 0.030 at 4K and 0.019 at 256K. It was 0.168 at 128K, on a slice of a famous novel.
+- With bf16 KV streamed from system RAM, one R9700 also answered 12 of 12 needle queries at depths up to 1,029,770 tokens.
+  At about 1.03M the first word took about 421 s and decode ran at 40 tok/s.
+- Recall of single facts is an easy test. It says little about reasoning over a long context.
+
 ## Raw data
 Data: [data/radiance/qwen4-35b-a3b](../data/radiance/qwen4-35b-a3b), [data/radiance/core19](../data/radiance/core19).
-Harnesses: [scripts/radiance](../scripts/radiance).
+Harnesses: [scripts/radiance](../scripts/radiance). The §7 figures come from that session's report; its raw logs are not published.
 Measurement traps hit along the way: [MISTAKES.md](../MISTAKES.md).

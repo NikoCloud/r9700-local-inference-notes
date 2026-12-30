@@ -76,7 +76,7 @@ the topic docs; this list is what someone picking this up would still have to de
 | **Hangs under load** | 2.9.0 wedged the R9700 twice at 8–16 chats. The two-card runs on 2.14.0 reached 32 chats without one. | A long soak on 2.14.0; one passing run proves nothing. |
 | **Heat with two cards** | 106 and 108 °C hot spots under sustained load, 110 °C critical. | Airflow or a lower cap, then re-measure what the cap costs. |
 | **Mistral 5 Nano has speed numbers only** | No Core-19 run and no long-context quality test. | Core-19 on two cards. |
-| **What i8 and fp8 KV cost in recall** | Speed is unaffected. Accuracy at depth is unmeasured, and so is YaRN's effect past 262K. | A multi-fact retrieval test at matched depths. |
+| **What compressed KV costs in accuracy** | Measured on Qwen4 only: i8 kept 100% needle recall to 256K, at a mean KL of 0.050 from bf16 ([17 §7](docs/17-qwen4-35b-a3b.md)). i8 on Qwen3.8, fp8 on Mistral and YaRN past 262K are unmeasured. | A multi-fact retrieval test at matched depths. |
 
 ## Hardware limits (as of 2026-09, both since addressed)
 

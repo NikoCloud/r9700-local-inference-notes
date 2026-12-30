@@ -56,6 +56,7 @@ One entry per discovery, newest first — this is the repo's stream. **Claim →
 - Decode with MTP depth 2 is 196 → 187 tok/s over the same range; llama.cpp without a drafter 115 → 86. MTP on llama.cpp Vulkan cut prefill to ~260 tok/s.
 - 32 chats: 1,299 tok/s (2.6.0). A 56-slot setup reached 1,765 and was still climbing; VRAM per slot is the limit.
 - Core-19 with 19 agents in parallel: **17/19 in 2 h 22 min**, on 4× the input tokens the 27B used.
+- i8 KV against bf16 KV: mean KL **0.050**, top-1 agreement 91.6%, perplexity 7.995 vs 8.045, 100% needle recall to 256K.
 
 → [docs/17](docs/17-qwen4-35b-a3b.md) · [data/radiance/qwen4-35b-a3b](data/radiance/qwen4-35b-a3b)
 
